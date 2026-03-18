@@ -1,5 +1,9 @@
 package com.pao.laboratory03.collections;
 
+import com.sun.source.tree.Tree;
+
+import java.util.*;
+
 /**
  * Exercițiul 1 — Colecții: HashMap și TreeMap
  *
@@ -51,6 +55,47 @@ package com.pao.laboratory03.collections;
 public class Main {
     public static void main(String[] args) {
         // TODO: implementează cele 3 părți de mai sus
+
+        // PARTEA A
+        String[] words = {"java", "python", "java", "c++", "python", "java", "rust", "c++", "go"};
+        Map<String, Integer> freq = new HashMap<>();
+
+        for (String word : words) {
+            freq.put(word, freq.getOrDefault(word, 0) + 1);
+        }
+
+        System.out.println("Frecventa: " + freq);
+        System.out.println("Conține 'rust'? " + freq.containsKey("rust"));
+        System.out.println("Chei: " + freq.keySet());
+        System.out.println("Valori: " + freq.values());
+
+        for (Map.Entry<String, Integer> e : freq.entrySet()) {
+            System.out.println(e.getKey() + " -> " + e.getValue());
+        }
+
+        // PARTEA B
+        System.out.println();
+
+        TreeMap<String, Integer> ordered_words = new TreeMap<String, Integer>(freq);
+
+        System.out.println("Sortat: " + ordered_words);
+        System.out.println("Prima cheie: " + ordered_words.firstKey());
+        System.out.println("Ultima cheie: " + ordered_words.lastKey());
+
+        // PARTEA C
+        System.out.println();
+
+        Map<String, List<String>> fac = new HashMap<>();
+
+        List<String> studenti1 = new ArrayList<>(java.util.Arrays.asList("Ana", "Mihai", "Ion"));
+        List<String> studenti2 = new ArrayList<>(java.util.Arrays.asList("Ana", "Elena"));
+        fac.put("PAOJ", studenti1);
+        fac.put("BD", studenti2);
+
+        System.out.println("Studenți la PAOJ: " + fac.get("PAOJ"));
+
+        fac.get("BD").add("Paul");
+        System.out.println("Studenți la BD (actualizat): " + fac.get("BD"));
     }
 }
 

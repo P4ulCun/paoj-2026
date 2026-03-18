@@ -51,6 +51,45 @@ public class Main {
     public static void main(String[] args) {
         // TODO: implementează pașii de mai sus
         // Hint: creează mai întâi fișierul Priority.java în acest pachet
+
+        /** a) Parcurge toate valorile cu Priority.values() și afișează:
+         *      "emoji name (level=X, color=Y)"
+         *   b) Folosește switch pe un Priority și afișează un mesaj specific.
+         *   c) Convertește un String în Priority cu Priority.valueOf("HIGH") — afișează rezultatul.
+         *   d) Demonstrează compararea: folosește == între două enum-uri (NU .equals()).
+         *   e) Afișează name() și ordinal() pentru fiecare constantă.*/
+
+        System.out.println("=== Toate prioritățile ===");
+        for (Priority p : Priority.values()) {
+            System.out.println(p.getEmoji() + " " + p.name() + " (level=" + p.getLevel() + ", color=" + p.getColor() + ")");
+        }
+
+        System.out.println();
+        System.out.println("=== Switch pe prioritate ===");
+        Priority prio = Priority.HIGH;
+
+        switch (prio) {
+            case LOW -> System.out.println("Prioritate scazuta.");
+            case MEDIUM -> System.out.println("Prioritate medie.");
+            case HIGH -> System.out.println("⚠️ Atenție! Prioritate ridicată!");
+            case CRITICAL -> System.out.println("Prioritate critica!");
+        }
+
+        System.out.println();
+        System.out.println("=== valueOf ===");
+        Priority prio1 = Priority.valueOf("HIGH");
+        System.out.println("Priority.valueOf(\"HIGH\") = " + prio1);
+
+        System.out.println();
+        System.out.println("=== Comparare enum ===");
+        System.out.println("HIGH == HIGH? " + (prio1 == Priority.HIGH));
+        System.out.println("HIGH == LOW? " + (prio1 == Priority.LOW));
+
+        System.out.println();
+        System.out.println("=== name() și ordinal() ===");
+        for (Priority p : Priority.values()) {
+            System.out.println(p.name() + ": name=" + p.name() + ", ordinal=" + p.ordinal());
+        }
     }
 }
 

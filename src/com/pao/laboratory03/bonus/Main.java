@@ -1,5 +1,13 @@
 package com.pao.laboratory03.bonus;
 
+
+import com.pao.laboratory03.bonus.enums.*;
+import com.pao.laboratory03.bonus.exception.*;
+import com.pao.laboratory03.bonus.model.Task;
+import com.pao.laboratory03.bonus.service.TaskService;
+
+import java.util.*;
+
 /**
  * Exercițiul 5 (Bonus) — Sistem de gestiune task-uri cu audit log
  *
@@ -158,7 +166,79 @@ public class Main {
         // TODO: implementează toți cei 10 pași de mai sus
         // Creează TOATE clasele necesare în acest pachet (bonus/)
         // Nu ai subpachete impuse — organizează cum consideri
+        TaskService service = TaskService.getInstance();
+
+        System.out.println("=== Adăugare task-uri ===");
+        System.out.println("Adăugat: " + service.addTask("Fix login bug", Priority.CRITICAL));
+        System.out.println("Adăugat: " + service.addTask("Add dark mode", Priority.LOW));
+        System.out.println("Adăugat: " + service.addTask("Update docs", Priority.MEDIUM));
+        System.out.println("Adăugat: " + service.addTask("Fix memory leak", Priority.HIGH));
+        System.out.println("Adăugat: " + service.addTask("Refactor DB layer", Priority.HIGH));
+
+        System.out.println();
+        System.out.println("=== Asignare ===");
+        service.assignTask("T001", "Ana");
+        service.assignTask("T003", "Mihai");
+        service.assignTask("T004", "Elena");
+        System.out.println("T001 → Ana\nT003 → Mihai\nT004 → Elena");
+
+        System.out.println();
+        System.out.println("=== Schimbări status ===");
+        service.changeStatus("T001", Status.IN_PROGRESS);
+        System.out.println("T001: TODO → IN_PROGRESS ✓");
+
+        service.changeStatus("T001", Status.DONE);
+        System.out.println("T001: IN_PROGRESS → DONE ✓");
+
+        service.changeStatus("T003", Status.IN_PROGRESS);
+        System.out.println("T003: TODO → IN_PROGRESS ✓");
+
+        try {
+            service.changeStatus("T001", Status.TODO); // E deja DONE
+        } catch (InvalidTransitionException e) {
+            System.out.println("T001: DONE → TODO → InvalidTransitionException: " + e.getMessage());
+        }
+
+        System.out.println();
+        System.out.println("=== Task-uri HIGH ===");
+        for (Task t : service.getTasksByPriority(Priority.HIGH)) {
+            System.out.println(t);
+        }
+
+        System.out.println();
+        System.out.println("=== Sumar status ===");
+        Map<Status, Long> summary = service.getStatusSummary();
+        for (Map.Entry<Status, Long> entry : summary.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+
+        System.out.println();
+        System.out.println("=== Task-uri neasignate ===");
+        for (Task t : service.getUnassignedTasks()) {
+            System.out.println(t.getId() + ": " + t.getTitle());
+        }
+
+        System.out.println();
+        System.out.println("=== Scor urgență (baseDays=5) ===");
+        System.out.println("Total: " + service.getTotalUrgencyScore(5));
+
+        System.out.println();
+        System.out.println("=== Audit Log ===");
+        service.printAuditLog();
+
+        System.out.println();
+        System.out.println("=== Excepții ===");
+
+        try {
+            service.getTaskOrThrow("T999"); // Va pica
+        } catch (TaskNotFoundException e) {
+            System.out.println("TaskNotFoundException: " + e.getMessage());
+        }
+
+        try {
+            service.addTaskWithSpecificId("T002", "Spargem sistemul", Priority.CRITICAL);
+        } catch (DuplicateTaskException e) {
+            System.out.println("DuplicateTaskException: " + e.getMessage());
+        }
     }
 }
-
-
