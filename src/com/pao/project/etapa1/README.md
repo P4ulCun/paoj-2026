@@ -26,4 +26,4 @@ Acest proiect modelează un sistem bancar simplificat, cuprinzând gestiunea cli
 5. **Card** - Entitate care reprezintă cardul fizic sau virtual emis pe numele unui titular.
 6. **Tranzactie** - Modelează înregistrările transferurilor de bani/depunerilor/retragerilor într-un mod imutabil.
 7. **ExtrasCont** - Entitate ce grupează colecția sortată a tranzacțiilor bancare pe o durată specificată.
-8. **Banca** - (Dacă este extinsă ulterior) gestionează lista complexă a tuturor elementelor structurale.
+8. **Tranzactionabila** - Interfata ce impune implementarea metodelor 'depune' si 'retrage'.

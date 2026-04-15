@@ -13,7 +13,7 @@ public class ContService {
     private Map<String, List<ContBancar>> conturiDupaClient;
     private Map<String, Card> carduri;
     private List<Tranzactie> istoricTranzactii;
-
+ 
     private static int contorCard = 0;
 
     private ContService() {
