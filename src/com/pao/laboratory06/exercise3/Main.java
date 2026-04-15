@@ -19,7 +19,7 @@ public class Main {
         for (Inginer i : ingineri) System.out.println(i);
 
         // Sortare folosind Comparator (descrescător după salariu)
-        Arrays.sort(ingineri, new ComparatorInginerSalariu());
+        Arrays.sort(ingineri);
         System.out.println("\nSortare după salariu (descrescător):");
         for (Inginer i : ingineri) System.out.println(i);
 
