@@ -1,4 +1,4 @@
-q   # Exercițiul 2 — Ierarhia Colaboratorilor și Interfețe
+# Exercițiul 2 — Ierarhia Colaboratorilor și Interfețe
 
 > **Pachet:** `com.pao.laboratory06.exercise2`
 > **Timp estimat:** ~35 min · **Teste automate:** da (`Test.java`)
